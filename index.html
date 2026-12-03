@@ -33,8 +33,31 @@
 
   <title>Kuraz</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; background: #F2F4F0; }
+    #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 18px; font-family: -apple-system, system-ui, sans-serif; color: #4A5A53; }
+    #splash img { width: 88px; height: 88px; border-radius: 22px; }
+    #splash .bar { width: 160px; height: 4px; border-radius: 2px; background: #E3E8E4; overflow: hidden; }
+    #splash .bar i { display: block; width: 40%; height: 100%; background: #F2A93B; border-radius: 2px;
+      animation: slide 1.2s ease-in-out infinite; }
+    @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+    @media (prefers-color-scheme: dark) { html, body { background: #0F1714; } #splash { color: #A7B3AC; }
+      #splash .bar { background: #2A3630; } }
+  </style>
 </head>
 <body>
+  <!-- Shown at once while the app downloads (a few MB the first time); removed when Kuraz draws. -->
+  <div id="splash">
+    <img src="icons/Icon-192.png" alt="">
+    <div class="bar"><i></i></div>
+    <div>Opening Kuraz…</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var s = document.getElementById('splash'); if (s) s.remove();
+    });
+  </script>
   <script src='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs' type='module'></script>
   <script type='module'>
   var { pdfjsLib } = globalThis;
